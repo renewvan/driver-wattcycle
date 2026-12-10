@@ -32,14 +32,14 @@ class MqttConfig:
 
 @dataclass(frozen=True)
 class DriverConfig:
-    id: str  # battery bank instance: renewvan/battery/<id>/<property>
+    id: str  # battery bank instance: renewvan/entity/battery/<id>/<property>
     update_interval_ms: int
     mac: str  # BLE address of the BMS, e.g. "XX:XX:XX:XX:XX:XX" (required at runtime)
     uuid_variant: str  # "auto" | "jbd" (ff01/ff02) | "dh04" (fff1/fff2)
     hci_adapter: str  # local BlueZ adapter, e.g. "hci0"
     connect_timeout_s: float
     retry_delay_s: float  # delay between BLE reconnect attempts
-    name: str | None  # optional human label, published retained as renewvan/battery/<id>/name
+    name: str | None  # optional human label, retained on renewvan/entity/battery/<id>/name
 
 
 @dataclass(frozen=True)

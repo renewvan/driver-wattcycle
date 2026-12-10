@@ -14,8 +14,8 @@ def test_manifest_driver_key_matches_publisher_key() -> None:
 
 
 def test_info_and_health_topics_are_named_for_the_driver() -> None:
-    assert INFO_TOPIC == "renewvan/wattcycle/info"
-    assert HEALTH_TOPIC == "renewvan/wattcycle/health"
+    assert INFO_TOPIC == "renewvan/driver/wattcycle/info"
+    assert HEALTH_TOPIC == "renewvan/driver/wattcycle/health"
 
 
 def test_build_info_carries_driver_key_and_version() -> None:

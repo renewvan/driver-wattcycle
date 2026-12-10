@@ -23,10 +23,10 @@ logger = logging.getLogger(__name__)
 HEARTBEAT_S = 300.0
 
 # The Driver key (hub ADR-0008: named for the source, not the entity). Equals
-# manifest.json `driver`; the entity topics stay renewvan/battery/<id>/...
+# manifest.json `driver`; the entity topics are renewvan/entity/battery/<id>/...
 DRIVER_KEY = "wattcycle"
-INFO_TOPIC = f"renewvan/{DRIVER_KEY}/info"
-HEALTH_TOPIC = f"renewvan/{DRIVER_KEY}/health"
+INFO_TOPIC = f"renewvan/driver/{DRIVER_KEY}/info"
+HEALTH_TOPIC = f"renewvan/driver/{DRIVER_KEY}/health"
 
 
 class Publisher:

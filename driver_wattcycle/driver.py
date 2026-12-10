@@ -1,10 +1,10 @@
 """Publish loop: poll the WattCycle BMS over BLE and publish the hub's
-battery entity under renewvan/battery/<id>/<property>.
+battery entity under renewvan/entity/battery/<id>/<property>.
 
 This driver owns the sensing (Q1): a bleak BLE GATT client talking JBD
 protocol to a DH04/JBD BMS. All live fields, no identity fields — the
 battery schema's properties are all per-poll; Driver identity goes to
-renewvan/wattcycle/info via the manifest (see publisher.py), and the instance
+renewvan/driver/wattcycle/info via the manifest (see publisher.py), and the instance
 names its Driver (and optionally a label) in retained `driver` / `name`
 topics published on every MQTT (re)connect.
 """
@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 
 
 def _topic(instance_id: str, prop: str) -> str:
-    return f"renewvan/battery/{instance_id}/{prop}"
+    return f"renewvan/entity/battery/{instance_id}/{prop}"
 
 
 def identity_topics(config: AppConfig) -> dict[str, str]:
