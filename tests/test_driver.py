@@ -73,17 +73,17 @@ def test_fields_that_go_absent_are_cleared_not_left_stale() -> None:
     import asyncio
 
     asyncio.run(_poll(publisher, [DISCHARGING], last))
-    assert publisher.published["renewvan/battery/wattcycle/charge_state"] == '"discharging"'
+    assert publisher.published["renewvan/entity/battery/wattcycle/charge_state"] == '"discharging"'
     assert publisher.cleared == []
 
     asyncio.run(_poll(publisher, [IDLE], last))
     # idle: charge_state and time_to_go_s go absent -> retracted, not lingering
     assert sorted(publisher.cleared) == [
-        "renewvan/battery/wattcycle/charge_state",
-        "renewvan/battery/wattcycle/time_to_go_s",
+        "renewvan/entity/battery/wattcycle/charge_state",
+        "renewvan/entity/battery/wattcycle/time_to_go_s",
     ]
     # always-present fields keep publishing; no clear storm on them
-    assert "renewvan/battery/wattcycle/voltage_v" in publisher.published
+    assert "renewvan/entity/battery/wattcycle/voltage_v" in publisher.published
 
 
 def test_no_clears_while_fields_stay_present() -> None:
@@ -100,7 +100,7 @@ def test_no_clears_while_fields_stay_present() -> None:
 import json  # noqa: E402
 from dataclasses import replace  # noqa: E402
 
-T = "renewvan/battery/wattcycle/"
+T = "renewvan/entity/battery/wattcycle/"
 CELLS_4 = replace(
     DISCHARGING,
     balance_word=0,

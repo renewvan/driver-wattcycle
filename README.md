@@ -13,7 +13,7 @@ systemd unit, and its own Dockerfile + CI publishing a versioned image.
 
 **Implemented and verified live** against a WattCycle 314Ah Super Mini
 (DH04 BMS) on the hub: BLE connect with UUID auto-detection, JBD 0x03
-polling, and MQTT publishing to `renewvan/battery/<id>/` (2026-10-23).
+polling, and MQTT publishing to `renewvan/entity/battery/<id>/` (2026-10-23).
 
 ## Design round (resolved)
 
@@ -41,7 +41,7 @@ hardware (WattCycle 314Ah Super Mini, DH04 BMS, verified live from the hub
 
 ## Topics published
 
-Retained, under `renewvan/battery/<id>/` (`id` from `[driver] id`, default
+Retained, under `renewvan/entity/battery/<id>/` (`id` from `[driver] id`, default
 `wattcycle`; set `id = house` on a van where this BLE BMS is the single
 house bank and no Venus remap publishes that id):
 
@@ -103,14 +103,14 @@ date.
 settings writes are out of scope.
 
 **Instance identity** (retained, republished on every MQTT (re)connect):
-- `renewvan/battery/<id>/driver` — `"wattcycle"`, the owning Driver's key
-- `renewvan/battery/<id>/name` — optional human label, from `[driver] name`
+- `renewvan/entity/battery/<id>/driver` — `"wattcycle"`, the owning Driver's key
+- `renewvan/entity/battery/<id>/name` — optional human label, from `[driver] name`
   in `config.ini` (e.g. `name = House bank`). Not published when unset: the
   driver does not read the BMS's advertised BLE name.
 
 **Driver liveness** (keyed by the Driver, not the battery entity):
-- `renewvan/wattcycle/health` — `online`/`offline` via MQTT LWT
-- `renewvan/wattcycle/info` — one retained JSON message describing this
+- `renewvan/driver/wattcycle/health` — `online`/`offline` via MQTT LWT
+- `renewvan/driver/wattcycle/info` — one retained JSON message describing this
   Driver (see `hub`'s `schema/driver-info.schema.json`), published on every
   connect before `online`.
 
